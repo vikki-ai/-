@@ -1,0 +1,153 @@
+
+/*  */
+/* Общие стили для body */
+/* Общие стили для body */
+.about__body {
+    font-family: 'Roboto', sans-serif;
+    color: #333;
+    background-color: #f9f9f9;
+    padding: 0;
+    margin: 0;
+}
+
+/* Контейнер */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* Основной контент */
+.about__content {
+    padding: 50px 0;
+    text-align: center;
+}
+
+/* Логотип */
+.about__logo {
+    margin: 30px 0;
+}
+
+.about__logo-text {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #2c3e50;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.about__logo-NE {
+    color: #e74c3c;
+}
+
+/* Слоган */
+.about__slogan {
+    margin-bottom: 40px;
+}
+
+.about__slogan-text {
+    font-size: 1.4rem;
+    color: #7f8c8d;
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Разделительная линия */
+.about__line-block {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.about__line {
+    width: 100px;
+    height: 2px;
+    background-color: #e74c3c;
+}
+
+/* Новые сеансы */
+.about__newseans {
+    margin: 40px 0;
+    text-align: center;
+}
+
+.about__newseans-txt {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #2c3e50;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Описание компании */
+.about__description {
+    padding: 40px 0;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.about__info {
+    margin-bottom: 40px;
+}
+
+.about__info-text {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.about__features {
+    list-style-type: none;
+    padding-left: 20px;
+}
+
+.about__feature {
+    font-size: 1rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+/* Команда */
+.about__team {
+    margin-bottom: 40px;
+}
+
+.about__team-title {
+    font-size: 1.8rem;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+.about__team-text {
+    font-size: 1.1rem;
+    color: #666;
+}
+
+/* История компании */
+.about__history {
+    margin-bottom: 40px;
+}
+
+.about__history-title {
+    font-size: 1.8rem;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+.about__history-text {
+    font-size: 1.1rem;
+    color: #666;
+}
+
+/* Ценности */
+.about__values {
+    margin-bottom: 40px;
+}
+
+.about__values-title {
+    font-size: 1.8rem;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}

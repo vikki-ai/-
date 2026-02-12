@@ -1,0 +1,81 @@
+/* Общие стили для страницы */
+.contact__body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.contact__content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+/* Стили для адресной информации */
+.adress, .contact, .email, .map {
+    flex: 1 1 250px;
+    padding: 15px;
+    background-color: #f8f8f8;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.adres-title, .contact-title, .email-title, .map-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #007bff;
+}
+
+.adres-txt, .contact-txt, .email-txt {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Стили для карты */
+.map-img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.map-img img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .contact__content {
+        flex-direction: column;
+    }
+    
+    .adress, .contact, .email, .map {
+        flex: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .contact__content {
+        padding: 10px;
+    }
+    
+    .adress-title, .contact-title, .email-title, .map-title {
+        font-size: 16px;
+    }
+    
+    .adres-txt, .contact-txt, .email-txt {
+        font-size: 14px;
+    }
+}
