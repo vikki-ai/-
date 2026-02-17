@@ -1,12 +1,16 @@
 <?php
-$host = "localhost";
-$user = "root";
-$pass = "";
-$db = "user";
+$host = 'localhost';
+$db   = 'user'; // имя твоей базы
+$user = 'root';
+$pass = ''; // в OpenServer по умолчанию пусто
+$charset = 'utf8mb4';
 
-$con = mysqli_connect($host,$user,$pass,$db);
+$dsn = "mysql:host=$host;dbname=$db;charset=$charset";
 
-if($con->connect_error){
-    die("Ошибка подключения:" . $con->connect_error);
-}
-?>
+$options = [
+    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    PDO::ATTR_EMULATE_PREPARES   => false,
+];
+
+$pdo = new PDO($dsn, $user, $pass, $options);

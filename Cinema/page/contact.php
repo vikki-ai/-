@@ -1,7 +1,7 @@
 <?php
 require_once '../config/init.php';
 $title = 'Где нас найти?';
-$pageCss = '/contact';
+$pageCss = 'contact.css';
 include '../partials/header.php';
 ?>
 
@@ -34,3 +34,5 @@ include '../partials/header.php';
     </div>
 
 </body>
+
+<?php include '../partials/footer.php'; ?>

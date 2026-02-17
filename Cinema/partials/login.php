@@ -1,6 +1,6 @@
 <?php
 session_start();
-include 'db.php';
+include '../config/db.php';
 
 // Проверка метода запроса
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -42,11 +42,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             header('Location: login.php?error=user');
             exit();
         }
-    } catch (Exception $e) {
-        error_log("Ошибка: " . $e->getMessage());
-        header('Location: login.php?error=db');
-        exit();
-    } finally {
+    } catch (PDOException $e) {
+    die("Ошибка БД: " . $e->getMessage());
+    }finally {
         $stmt->close();
         $con->close();
     }

@@ -87,45 +87,61 @@ header nav {
     box-shadow: 0 0 20px rgba(255,107,107,0.7);
 }
 
-.search-box {
+
+.search-box form {
     display: flex;
+    align-items: center;
 }
 
 .search-box input {
-    padding: 0.5rem;
-    border: none;
-    border-radius: 4px 0 0 4px;
+    padding: 6px 12px;
+    border-radius: 20px 0 0 20px;
+    border: 1px solid #333;
+    outline: none;
+    background: #1f1f1f;
+    color: #fff;
 }
 
 .search-box button {
-    background-color: #555;
-    color: white;
-    border: none;
-    padding: 0.5rem 1rem;
-    border-radius: 0 4px 4px 0;
+    padding: 6px 12px;
+    border-radius: 0 20px 20px 0;
+    border: 1px solid #e50914;
+    background: #e50914;
+    color: #fff;
     cursor: pointer;
+    transition: 0.3s;
 }
-.hero-container{
 
+.search-box button:hover {
+    background: #b00610;
+}
+
+.hero-container {
     max-width: 2000px;
-    height: 400px;
-    /* margin: 40px auto; */
-    /* padding: 20px; */
+    height: 500px;
     border-radius: 10px;
-
+    overflow: hidden; /* чтобы фон не выходил за границы */
+    
+    background-image: url('../media/images/home.jpg'); /* путь к картинке */
+    background-size: cover;      /* заполняет весь блок */
+    background-position: center; /* центрирует */
+    background-repeat: no-repeat;
 }
-
-
 
 /* Hero Section */
 .hero {
+    height: 100%;
     padding: 3rem 2rem;
     text-align: center;
-    block-size: auto;
-    background-color: #0000004c;
-    border-radius: 10px;
 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background-color: rgba(0, 0, 0, 0.55); /* затемнение */
 }
+
 .hero h1 {
     margin-bottom: 4rem;
     font-size: 2.5rem;
@@ -174,6 +190,59 @@ header nav {
 }
 
 /* Movie Grid */
+
+/* ===== БЛОК КАТЕГОРИЙ ===== */
+
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0 30px 0;
+    justify-content: center;
+}
+
+/* Кнопки категорий */
+.categories a {
+    padding: 8px 18px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s ease;
+    
+    /* стиль под тёмный кино-сайт */
+    background-color: #1f1f1f;
+    color: #ffffff;
+    border: 1px solid #333;
+}
+
+/* Hover эффект */
+.categories a:hover {
+    background-color: #e50914; /* киношный красный */
+    border-color: #e50914;
+    transform: translateY(-2px);
+}
+
+/* Активная категория */
+.categories a.active {
+    background-color: #e50914;
+    border-color: #e50914;
+    color: #fff;
+    box-shadow: 0 0 10px rgba(229, 9, 20, 0.6);
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+    .categories {
+        justify-content: center;
+    }
+
+    .categories a {
+        font-size: 13px;
+        padding: 6px 14px;
+    }
+}
+
 
 .recomend{
   display: flex;

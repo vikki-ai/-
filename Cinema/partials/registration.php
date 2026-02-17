@@ -1,8 +1,16 @@
 <?php
+session_start();
 require_once '../config/init.php';
+
+
 $title = 'Регистрация';
 $pageCss = '/reg';
 include '../partials/header.php';
+
+// Генерация CSRF токена
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
 
 // Проверка и вывод ошибок
 if (isset($_SESSION['errors'])) {
@@ -23,7 +31,7 @@ if (isset($_SESSION['errors'])) {
 <body>
 
 <div class="auth">
-    <form action="reg.php" method="post" class="auth__form" id="registerForm" >
+    <form action="reg.php" method="post" class="auth__form" id="registerForm">
         <h1 class="auth__title">Регистрация</h1>
 
         <!-- Вывод ошибок -->
@@ -34,6 +42,9 @@ if (isset($_SESSION['errors'])) {
                 <?php endforeach; ?>
             </div>
         <?php endif; ?>
+
+        <!-- CSRF защита -->
+        <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token']; ?>">
 
         <div class="auth__field">
             <label>Имя</label>
@@ -68,7 +79,6 @@ if (isset($_SESSION['errors'])) {
         <div class="auth__field">
             <label>Повторите пароль</label>
             <input type="password" id="password_repeat" name="confirm_password" required>
-
         </div>
 
         <div class="auth__checkbox">

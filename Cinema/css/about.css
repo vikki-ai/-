@@ -1,153 +1,149 @@
+/* ABOUT PAGE */
 
-/*  */
-/* Общие стили для body */
-/* Общие стили для body */
 .about__body {
-    font-family: 'Roboto', sans-serif;
-    color: #333;
-    background-color: #f9f9f9;
-    padding: 0;
+    font-family: 'Roboto', Arial, sans-serif;
+    background-color: #121212;
+    color: #ffffff;
     margin: 0;
+    padding: 0;
 }
 
-/* Контейнер */
 .container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 15px;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
 }
 
-/* Основной контент */
+/* Главный блок */
 .about__content {
-    padding: 50px 0;
+    background: linear-gradient(135deg, #1a1a1a, #222);
+    border-radius: 12px;
+    padding: 50px 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.6);
     text-align: center;
 }
 
 /* Логотип */
-.about__logo {
-    margin: 30px 0;
-}
-
 .about__logo-text {
-    font-size: 3rem;
-    font-weight: 700;
-    color: #2c3e50;
+    font-size: 42px;
+    font-weight: bold;
     letter-spacing: 2px;
-    margin: 0;
 }
 
 .about__logo-NE {
-    color: #e74c3c;
+    color: #ff6b6b;
 }
 
 /* Слоган */
-.about__slogan {
-    margin-bottom: 40px;
-}
-
 .about__slogan-text {
-    font-size: 1.4rem;
-    color: #7f8c8d;
-    line-height: 1.8;
-    max-width: 600px;
-    margin: 0 auto;
-    text-align: center;
+    margin-top: 20px;
+    font-size: 18px;
+    color: #cccccc;
+    line-height: 1.6;
 }
 
 /* Разделительная линия */
 .about__line-block {
-    text-align: center;
-    margin: 40px 0;
+    margin: 50px 0;
+    display: flex;
+    justify-content: center;
 }
 
 .about__line {
-    width: 100px;
+    width: 80%;
     height: 2px;
-    background-color: #e74c3c;
+    background: linear-gradient(to right, transparent, #ff6b6b, transparent);
 }
 
 /* Новые сеансы */
 .about__newseans {
-    margin: 40px 0;
     text-align: center;
+    margin-bottom: 30px;
 }
 
 .about__newseans-txt {
-    font-size: 2rem;
-    font-weight: 600;
-    color: #2c3e50;
+    font-size: 24px;
+    color: #ff6b6b;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
 }
 
-/* Описание компании */
-.about__description {
-    padding: 40px 0;
-    background-color: #fff;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+/* Основные блоки */
+.about__description > div {
+    background-color: #222;
+    border-radius: 10px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.5);
+    transition: all 0.3s ease;
 }
 
-.about__info {
-    margin-bottom: 40px;
+.about__description > div:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.7);
 }
 
-.about__info-text {
-    font-size: 1.2rem;
-    color: #555;
-    margin-bottom: 20px;
-}
-
-.about__features {
-    list-style-type: none;
-    padding-left: 20px;
-}
-
-.about__feature {
-    font-size: 1rem;
-    color: #333;
-    margin-bottom: 10px;
-}
-
-/* Команда */
-.about__team {
-    margin-bottom: 40px;
-}
-
-.about__team-title {
-    font-size: 1.8rem;
-    color: #2c3e50;
-    margin-bottom: 20px;
-}
-
-.about__team-text {
-    font-size: 1.1rem;
-    color: #666;
-}
-
-/* История компании */
-.about__history {
-    margin-bottom: 40px;
-}
-
-.about__history-title {
-    font-size: 1.8rem;
-    color: #2c3e50;
-    margin-bottom: 20px;
-}
-
-.about__history-text {
-    font-size: 1.1rem;
-    color: #666;
-}
-
-/* Ценности */
-.about__values {
-    margin-bottom: 40px;
-}
-
+/* Заголовки секций */
+.about__team-title,
+.about__history-title,
 .about__values-title {
-    font-size: 1.8rem;
-    color: #2c3e50;
-    margin-bottom: 20px;
+    color: #ff6b6b;
+    margin-bottom: 15px;
+    font-size: 20px;
+    text-transform: uppercase;
+}
+
+/* Тексты */
+.about__info-text,
+.about__team-text,
+.about__history-text {
+    color: #cccccc;
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+/* Списки */
+.about__features,
+.about__values-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+}
+
+.about__feature,
+.about__value {
+    margin-bottom: 8px;
+    color: #aaaaaa;
+    transition: 0.2s ease;
+}
+
+.about__feature:hover,
+.about__value:hover {
+    color: #ff6b6b;
+    padding-left: 5px;
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+    .about__logo-text {
+        font-size: 32px;
+    }
+
+    .about__slogan-text {
+        font-size: 16px;
+    }
+
+    .about__description > div {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .about__logo-text {
+        font-size: 26px;
+    }
+
+    .about__newseans-txt {
+        font-size: 18px;
+    }
 }

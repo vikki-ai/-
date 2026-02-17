@@ -1,9 +1,12 @@
 <?php
+session_start();
 require_once '../config/init.php';
+
 $title = 'Вход';
 $pageCss = '/auth';
 include '../partials/header.php';
 ?>
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -14,18 +17,25 @@ include '../partials/header.php';
 <body>
 
 <div class="auth">
-    <form class="auth__form" id="loginForm" action="aut.php" method="POST">
+    <!-- 🔥 ВАЖНО: абсолютный путь -->
+    <form class="auth__form" id="loginForm" action="aut.php" method="POST" autocomplete="off">
         <h1 class="auth__title">Вход в систему</h1>
 
-        <div class="auth__errors" id="errors">
+        <div class="auth__errors">
             <?php
             if (isset($_GET['error'])) {
-                if ($_GET['error'] == 'password') {
-                    echo '<p style="color:red;">Неверный пароль</p>';
-                } elseif ($_GET['error'] == 'user') {
-                    echo '<p style="color:red;">Пользователь не найден</p>';
-                } elseif ($_GET['error'] == 'db') {
-                    echo '<p style="color:red;">Ошибка базы данных</p>';
+                $error = htmlspecialchars($_GET['error']);
+
+                switch ($error) {
+                    case 'invalid':
+                        echo '<p style="color:red;">Неверный логин или пароль</p>';
+                        break;
+                    case 'empty':
+                        echo '<p style="color:red;">Заполните все поля</p>';
+                        break;
+                    case 'server':
+                        echo '<p style="color:red;">Ошибка сервера. Попробуйте позже</p>';
+                        break;
                 }
             }
             ?>
@@ -33,7 +43,7 @@ include '../partials/header.php';
 
         <div class="auth__field">
             <label for="login">Логин</label>
-            <input type="text" id="login" name="username" required>
+            <input type="text" id="login" name="login" required>
         </div>
 
         <div class="auth__field">
@@ -42,9 +52,12 @@ include '../partials/header.php';
         </div>
 
         <button class="auth__btn" type="submit">Войти</button>
+
+        <!-- 🔥 тоже абсолютный путь -->
         <a href="registration.php" class="auth__link">Нет аккаунта?</a>
     </form>
 </div>
 
 </body>
 </html>
+

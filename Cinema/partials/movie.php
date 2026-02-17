@@ -1,75 +1,79 @@
-<?php include 'header.php'; ?>
+<?php
+require __DIR__ . '/../config/db.php';
+include 'header.php';
+
+$category_id = isset($_GET['category']) ? (int)$_GET['category'] : 0;
+$search = isset($_GET['search']) ? trim($_GET['search']) : '';
+
+$sql = "SELECT * FROM products WHERE 1";
+$params = [];
+
+// Фильтр по категории
+if ($category_id > 0) {
+    $sql .= " AND category_id = :category_id";
+    $params['category_id'] = $category_id;
+}
+
+// Поиск по названию
+if (!empty($search)) {
+    $sql .= " AND name LIKE :search";
+    $params['search'] = "$search%";
+}
+
+$sql .= " ORDER BY id DESC";
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute($params);
+$products = $stmt->fetchAll(PDO::FETCH_ASSOC);
+?>
 
 <div class="header_movie">
     <h1>Ваш кинотеатр онлайн</h1>
 </div>
 
-<div class="movies-container">          
-    <h3 class="recomend">Ужасы, семейные, романтика, фантатика</h3>
+<div class="movies-container">
+
+    <!-- 🎬 Категории -->
+    <div class="categories">
+        <a href="movie.php" class="<?= $category_id == 0 ? 'active' : '' ?>">Все</a>
+        <a href="movie.php?category=1" class="<?= $category_id == 1 ? 'active' : '' ?>">Ужасы</a>
+        <a href="movie.php?category=2" class="<?= $category_id == 2 ? 'active' : '' ?>">Фантастика</a>
+        <a href="movie.php?category=3" class="<?= $category_id == 3 ? 'active' : '' ?>">Семейные</a>
+        <a href="movie.php?category=4" class="<?= $category_id == 4 ? 'active' : '' ?>">Романтика</a>
+    </div>
+
     <div class="movies-grid">
-        <div class="movie-card">
-            <img src="/media/images/fnaf.webp" alt="Фильм 1">
-            <div class="movie-info">
-                <h3 class="movie-title">FNAF 2</h3>
-                <p class="movie-description">Аниматроники внезапно ожили?</p>
-            </div>
-        </div>
-                <div class="movie-card">
-            <img src="/media/images/osd.webp" alt="Фильм 1">
-            <div class="movie-info">
-                <h3 class="movie-title">Очень странные дела</h3>
-                <p class="movie-description">Параллельное измерение и пропавший мальчик</p>
-            </div>
-        </div>
 
+        <?php if ($products): ?>
+            <?php foreach ($products as $product): ?>
                 <div class="movie-card">
-            <img src="/media/images/gp.webp" alt="Фильм 1">
-            <div class="movie-info">
-                <h3 class="movie-title">Гарри Поттер</h3>
-                <p class="movie-description">Особенный мальчик выжил</p>
-            </div>
-        </div>
+                    <img src="<?= htmlspecialchars($product['img']) ?>"
+                         alt="<?= htmlspecialchars($product['name']) ?>">
 
-                <div class="movie-card">
-            <img src="/media/images/homealone.jfif" alt="Фильм 1">
-            <div class="movie-info">
-                <h3 class="movie-title">Один дома</h3>
-                <p class="movie-description">Что может пойти не так в канун рождества?</p>
-            </div>
-        </div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">
+                            <?= htmlspecialchars($product['name']) ?>
+                        </h3>
 
-                <div class="movie-card">
-            <img src="/media/images/eva.jpg" alt="Фильм 1">
-            <div class="movie-info">
-                <h3 class="movie-title">Убивая еву</h3>
-                <p class="movie-description">Романтический триллер</p>
-            </div>
-        </div>
+                        <p class="movie-description">
+                            <?= htmlspecialchars($product['descr']) ?>
+                        </p>
 
-                <div class="movie-card">
-            <img src="/media/images/vlastelin.jfif" alt="Фильм 1">
-            <div class="movie-info">
-                <h3 class="movie-title">Властелин колец</h3>
-                <p class="movie-description">Средиземье, эпоха заката эльфов и возраждения людей</p>
-            </div>
-        </div>
+                        <p class="movie-price">
+                            <?= htmlspecialchars($product['price']) ?> ₽
+                        </p>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <p style="text-align:center; color:white;">Фильмы не найдены</p>
+        <?php endif; ?>
 
-                <div class="movie-card">
-            <img src="/media/images/avatar.webp" alt="Фильм 1">
-            <div class="movie-info">
-                <h3 class="movie-title">Аватар</h3>
-                <p class="movie-description">Фантастика о лучший мире</p>
-            </div>
-        </div>
-
-                <div class="movie-card">
-            <img src="/media/images/night.webp" alt="Фильм 1">
-            <div class="movie-info">
-                <h3 class="movie-title">Сумерки</h3>
-                <p class="movie-description">Жизнь в теле вампира</p>
-            </div>
-        </div>
-        
-        <!-- Повторить блок для каждого фильма -->
     </div>
 </div>
+
+</main>
+</body>
+</html>
+
+<?php include 'footer.php'; ?>

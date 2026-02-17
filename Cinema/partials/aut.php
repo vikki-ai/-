@@ -1,37 +1,40 @@
 <?php
 session_start();
-include 'db.php';
+require '../config/db.php';
 
-// Проверяем отправку формы
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $username = $_POST['username'];
-    $password = $_POST['password'];
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    header("Location: autorisation.php");
+    exit();
+}
 
-    // Простая проверка на пустоту
-    if (empty($username) || empty($password)) {
+$login = trim($_POST['login'] ?? '');
+$password = $_POST['password'] ?? '';
+
+// Проверка на пустые поля
+if (empty($login) || empty($password)) {
+    header('Location: autorisation.php?error=empty');
+    exit();
+}
+
+try {
+    $stmt = $pdo->prepare("SELECT id, login, password FROM users WHERE login = :login LIMIT 1");
+    $stmt->execute(['login' => $login]);
+    $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if ($user && password_verify($password, $user['password'])) {
+
+        $_SESSION['user_id'] = $user['id'];
+        $_SESSION['login'] = $user['login'];
+
+        // 🔥 Главный редирект
         header('Location: index.php');
         exit();
-    }
 
-    // Получаем данные пользователя 
-    $sql = "SELECT * FROM users WHERE username = '$username'";
-    $result = mysqli_query($con, $sql);
-    
-    if (mysqli_num_rows($result) > 0) {
-        $user = mysqli_fetch_assoc($result);
-        
-        // Проверяем пароль
-        if ($user['password'] == $password) {
-            $_SESSION['user_id'] = $user['id'];
-            header('Location: /index.php');
-            exit();
-        } else {
-            header('Location: autorisation.php?error=password');
-            exit();
-        }
     } else {
-        header('Location: autorisation.php?error=user');
+        header('Location: autorisation.php?error=invalid');
         exit();
     }
+
+} catch (PDOException $e) {
+    die("Ошибка БД: " . $e->getMessage());
 }
-?>
